@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+:root { --ink: #1d211b; --paper: #e9e4d7; --red: #a33c2f; --line: rgba(29,33,27,.2); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Mono', monospace; }
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+.site-shell { min-height: 100vh; background: var(--paper); }
+.threshold { min-height: 100vh; display: grid; place-items: center; align-content: center; position: fixed; inset: 0; z-index: 2; padding: 32px; text-align: center; background: #20251e; color: var(--paper); transition: opacity .9s ease, visibility .9s; overflow: hidden; }
+.threshold::before, .archive::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .28; background-image: radial-gradient(rgba(255,255,255,.3) .6px, transparent .6px); background-size: 5px 5px; mix-blend-mode: overlay; }
+.is-entered .threshold { opacity: 0; visibility: hidden; pointer-events: none; }
+.threshold-mark { position: absolute; top: 28px; left: 32px; font-size: 11px; color: #c76b5c; letter-spacing: .15em; }
+.eyebrow, .card-type, .edition { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.threshold .eyebrow { color: #c76b5c; margin: 24px 0 12px; }
+.threshold h1 { position: relative; margin: 0; font-family: 'Libre Baskerville', serif; font-size: clamp(44px, 8vw, 100px); font-weight: 400; letter-spacing: -.06em; }
+.threshold-copy { max-width: 420px; margin: 22px auto 32px; color: #c8c9bc; font-size: 13px; line-height: 1.9; }
+.threshold-actions { display: flex; gap: 12px; justify-content: center; align-items: center; }
+.enter-button, .quiet-button { border: 1px solid #bd594b; padding: 13px 18px; color: var(--paper); background: transparent; font-size: 11px; transition: background .25s, color .25s; }
+.enter-button { background: var(--red); border-color: var(--red); } .enter-button:hover { background: #c65343; }
+.quiet-button { border-color: rgba(233,228,215,.35); color: #c8c9bc; } .quiet-button:hover { color: var(--ink); background: var(--paper); }
+.enter-button span, .text-link span { margin-left: 18px; }
+.threshold-note { position: absolute; bottom: 28px; color: #858b7e; font-size: 9px; letter-spacing: .08em; }
+.totem { position: relative; display: grid; place-items: center; width: 140px; height: 190px; margin: 0 auto; }
+.totem span { position: absolute; border: 1px solid currentColor; transform: rotate(45deg); }
+.totem span:nth-child(1) { width: 70px; height: 70px; } .totem span:nth-child(2) { width: 112px; height: 112px; border-radius: 50%; } .totem span:nth-child(3) { width: 32px; height: 32px; background: currentColor; border: 0; }
+.totem-large { color: #b84d3e; animation: float 5s ease-in-out infinite; }
+.archive { position: relative; min-height: 100vh; background: var(--paper); animation: reveal 1.1s both; }
+.is-entered .archive { animation: reveal 1.1s both; }
+.topbar, .archive-inner { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+.wordmark { font-family: 'Libre Baskerville', serif; font-size: 17px; }.topbar nav { display: flex; gap: 30px; font-size: 11px; }.topbar nav a:hover, .text-link:hover { color: var(--red); }.edition { color: #73766c; }
+.archive-inner { padding-top: 100px; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; min-height: 440px; }.hero-copy h2, .contact-panel h2 { font-family: 'Libre Baskerville', serif; font-weight: 400; font-size: clamp(36px, 5vw, 68px); line-height: 1.15; letter-spacing: -.06em; margin: 18px 0 26px; }.hero-copy h2 em, .contact-panel h2 em { color: var(--red); font-weight: 400; }.hero-copy .intro { max-width: 490px; line-height: 1.9; font-size: 13px; color: #5d6258; }.hero-copy strong { color: var(--ink); font-weight: 500; }.text-link { display: inline-block; margin-top: 24px; padding-bottom: 7px; border-bottom: 1px solid var(--red); color: var(--red); font-size: 11px; }.hero-emblem { text-align: center; color: var(--red); }.totem-hero { transform: scale(1.35); }.hero-emblem p { font-size: 11px; line-height: 1.8; margin-top: 18px; }.hero-emblem small { color: #787a6e; }
+.rule-label { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 12px 0; color: #73766c; font-size: 10px; letter-spacing: .1em; }.topic-row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 22px 0 104px; }.topic-row span { font-family: 'Libre Baskerville', serif; font-size: 19px; }.topic-row b { display: block; margin-bottom: 12px; color: var(--red); font: 10px 'DM Mono', monospace; }
+.collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 22px 0 104px; }.collection-card { min-height: 410px; padding: 22px; border: 1px solid var(--line); position: relative; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s; }.collection-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 rgba(163,60,47,.13); }.card-art { height: 150px; margin: -22px -22px 22px; }.art-sun { background: radial-gradient(circle at 50% 45%, #c76847 0 17%, transparent 18%), linear-gradient(135deg, #b3aa8d 0 45%, #4b5d4f 46% 72%, #d2b167 73%); }.card-type { color: var(--red); margin: 0 0 15px; }.collection-card h3 { font-family: 'Libre Baskerville', serif; font-size: 23px; font-weight: 400; margin: 0 0 13px; }.collection-card > p:not(.card-type) { color: #65685d; font-size: 12px; line-height: 1.8; margin: 0; }.card-actions { display: flex; gap: 15px; margin-top: auto; padding-top: 25px; }.card-actions button { padding: 0; border: 0; color: #777a6e; background: none; font-size: 10px; }.card-actions button:hover { color: var(--red); }.note-mark { position: absolute; right: 24px; top: 12px; color: var(--red); font: 60px 'Libre Baskerville', serif; }.card-note { background: #e2dac8; }.audio-symbol { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 27px; border: 1px solid var(--red); border-radius: 50%; color: var(--red); font-size: 28px; }.audio-line { display: flex; align-items: center; gap: 5px; height: 35px; margin-top: 22px; }.audio-line span { width: 3px; background: var(--red); height: 35%; }.audio-line span:nth-child(2) { height: 75%; }.audio-line span:nth-child(3) { height: 48%; }.audio-line span:nth-child(4) { height: 95%; }.audio-line span:nth-child(5) { height: 60%; }.audio-line span:nth-child(6) { height: 80%; }.audio-line span:nth-child(7) { height: 38%; }
+.contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; border-top: 1px solid var(--line); padding: 80px 0; }.contact-panel h2 { font-size: clamp(34px, 4vw, 54px); margin-top: 16px; }.contact-copy { align-self: end; max-width: 360px; color: #65685d; font-size: 13px; line-height: 2; }.contact-copy .text-link { color: var(--ink); }.contact-copy .text-link:hover { color: var(--red); }footer { display: flex; justify-content: space-between; padding: 22px 0 30px; border-top: 1px solid var(--line); color: #777a6e; font-size: 10px; }
+@keyframes reveal { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } } @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (max-width: 700px) { .topbar, .archive-inner { padding-left: 20px; padding-right: 20px; }.topbar { height: 70px; }.topbar nav { gap: 12px; }.edition { display: none; }.archive-inner { padding-top: 54px; }.hero-grid, .contact-panel { grid-template-columns: 1fr; }.hero-emblem { margin: 70px 0 30px; }.topic-row, .collection-grid { grid-template-columns: 1fr 1fr; }.topic-row { gap: 30px 10px; padding-bottom: 70px; }.collection-grid { gap: 12px; }.collection-card { min-height: 390px; }.contact-panel { gap: 25px; padding: 55px 0; }.threshold-actions { flex-direction: column; }.threshold h1 { font-size: 48px; }footer { gap: 15px; flex-direction: column; } }
